@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apicultura em Gestão</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="aplicativo">
+
+        <!-- MENU LATERAL -->
+        <aside class="menu">
+<a href="#backup">💾 Backup dos dados</a>
+
+            <div class="logo">
+                🐝
+                <h2>Apicultura<br>em Gestão</h2>
+            </div>
+
+            <nav>
+                <a href="#inicio">🏠 Início</a>
+                <a href="#apiarios">🌿 Apiários</a>
+                <a href="#colmeias">🏡 Colmeias</a>
+                <a href="#inspecoes">🔎 Inspeções</a>
+                <a href="#producao">🍯 Produção de Mel</a>
+                <a href="#sanidade">💊 Sanidade</a>
+                <a href="#financeiro">💰 Financeiro</a>
+                <a href="#agenda">📅 Agenda</a>
+                <a href="#relatorios">📊 Relatórios</a>
+                <a href="#sobre">ℹ️ Sobre</a>
+            </nav>
+
+            <div class="creditos">
+                Criadora do aplicativo:
+                <strong>Josimária Reis Coelho</strong>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo">
+
+            <header class="cabecalho">
+                <h1>Apicultura em Gestão 🐝</h1>
+                <p>Controle e acompanhamento da atividade apícola.</p>
+            </header>
+
+            <!-- INÍCIO -->
+            <section id="inicio" class="secao">
+                <h2>Bem-vinda ao sistema!</h2>
+
+                <p>
+                    Gerencie seus apiários, acompanhe suas colmeias
+                    e controle sua produção de mel.
+                </p>
+
+                <div class="cartoes">
+
+                    <div class="cartao">
+                        <h3>🌿 Apiários</h3>
+                        <p id="totalApiarios">0</p>
+                        <small>Apiários cadastrados</small>
+                    </div>
+
+                    <div class="cartao">
+                        <h3>🏡 Colmeias</h3>
+                        <p id="totalColmeias">0</p>
+                        <small>Colmeias cadastradas</small>
+                    </div>
+
+                    <div class="cartao">
+                        <h3>🍯 Produção</h3>
+                        <p id="totalProducao">0 kg</p>
+                        <small>Mel produzido</small>
+                    </div>
+
+                    <div class="cartao">
+                        <h3>💰 Financeiro</h3>
+                        <p id="saldoFinanceiro">R$ 0,00</p>
+                        <small>Saldo registrado</small>
+                    </div>
+
+<div class="painel-graficos">
+    <h2>Visão geral da gestão</h2>
+    <p>Acompanhamento dos registros cadastrados no sistema.</p>
+
+    <div id="graficosPainel"></div>
+</div>
+
+                </div>
+            </section>
+
+            <!-- DEMAIS ÁREAS -->
+            <section id="apiarios" class="secao">
+                <h2>Cadastro de Apiários</h2>
+                <div id="areaApiarios"></div>
+            </section>
+
+            <section id="colmeias" class="secao">
+                <h2>Cadastro de Colmeias</h2>
+                <div id="areaColmeias"></div>
+            </section>
+
+            
+<section id="inspecoes" class="secao">
+    <h2>🔎 Acompanhamento das Inspeções</h2>
+
+    <p>Controle e monitore a situação de cada colmeia.</p>
+
+    <button onclick="cadastrarInspecao()">
+        + Nova Inspeção
+    </button>
+
+    <div id="areaInspecoes"></div>
+</section>
+
+
+            <section id="producao" class="secao">
+                <h2>Produção de Mel</h2>
+                <div id="areaProducao"></div>
+            </section>
+
+            
+<section id="sanidade" class="secao">
+    <h2>🩺 Sanidade e Alimentação</h2>
+    <p>Registre tratamentos, alimentação e cuidados com as colmeias.</p>
+
+    <button onclick="cadastrarSanidade()">
+        + Novo registro
+    </button>
+
+    <div id="areaSanidade"></div>
+</section>
+
+
+            
+<section id="financeiro" class="secao">
+    <h2>💰 Controle Financeiro</h2>
+    <p>Gerencie as receitas e despesas da atividade apícola.</p>
+
+    <button onclick="cadastrarFinanceiro()">
+        + Novo lançamento
+    </button>
+
+    <div id="areaFinanceiro"></div>
+</section>
+
+
+            
+<section id="agenda" class="secao">
+    <h2>📅 Agenda do Apicultor</h2>
+    <p>Organize as atividades e os compromissos dos seus apiários.</p>
+
+    <button onclick="cadastrarAgenda()">
+        + Novo compromisso
+    </button>
+
+    <div id="areaAgenda"></div>
+</section>
+
+
+            
+
+<section id="relatorios" class="secao">
+    <h2>📊 Relatórios da Apicultura</h2>
+
+    <p>Consulte os indicadores gerais da sua atividade apícola.</p>
+
+    <button onclick="gerarRelatorios()">
+        Gerar relatório
+    </button>
+
+    <button onclick="imprimirRelatorio()">
+        🖨️ Imprimir / Salvar em PDF
+    </button>
+
+    <div id="areaRelatorios"></div>
+
+<section id="backup" class="secao">
+    <h2>💾 Backup e Segurança</h2>
+
+    <p>
+        Faça uma cópia de segurança dos seus dados
+        ou restaure um backup anterior.
+    </p>
+
+    <button onclick="exportarBackup()">
+        📥 Baixar backup
+    </button>
+
+    <br><br>
+
+    <label for="arquivoBackup">
+        Selecionar arquivo de backup:
+    </label>
+
+    <input
+        type="file"
+        id="arquivoBackup"
+        accept=".json,application/json"
+    >
+
+    <button onclick="importarBackup()">
+        📤 Restaurar backup
+    </button>
+
+    <div id="mensagemBackup"></div>
+</section>
+
+</section>
+
+
+
+            <section id="sobre" class="secao">
+                <h2>Sobre o Aplicativo</h2>
+
+                <p>
+                    Apicultura em Gestão é um sistema desenvolvido
+                    para facilitar o acompanhamento e a organização
+                    da atividade apícola.
+                </p>
+
+                <h3>Criadora do aplicativo</h3>
+                <p><strong>Josimária Reis Coelho</strong></p>
+            </section>
+
+            <footer>
+                © 2026 Apicultura em Gestão.
+                Desenvolvido por Josimária Reis Coelho.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

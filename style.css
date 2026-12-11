@@ -1,0 +1,446 @@
+
+/* =================================
+   APICULTURA EM GESTÃO
+   Criadora: Josimária Reis Coelho
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --dourado: #d69b27;
+    --amarelo: #f5c85b;
+    --marrom: #563713;
+    --marrom-escuro: #382811;
+    --creme: #fffaf0;
+    --branco: #ffffff;
+    --cinza: #81745f;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f2e8;
+    color: #302719;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.aplicativo {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.menu {
+    width: 260px;
+    background: var(--marrom-escuro);
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #ffffff30;
+    margin-bottom: 25px;
+}
+
+.logo:first-child {
+    font-size: 35px;
+}
+
+.logo h2 {
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--amarelo);
+}
+
+/* LINKS DO MENU */
+
+.menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu nav a {
+    text-decoration: none;
+    color: #f5e9ce;
+    padding: 13px;
+    border-radius: 9px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.menu nav a:hover {
+    background: var(--amarelo);
+    color: var(--marrom-escuro);
+    transform: translateX(4px);
+}
+
+/* CRÉDITOS */
+
+.creditos {
+    margin-top: auto;
+    padding-top: 25px;
+    font-size: 12px;
+    color: #dfc99f;
+    line-height: 1.8;
+}
+
+.creditos strong {
+    display: block;
+    color: var(--amarelo);
+    font-size: 13px;
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 30px;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background: linear-gradient(
+        120deg,
+        #d69b27,
+        #f5c85b
+    );
+
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    color: var(--marrom-escuro);
+    box-shadow: 0 5px 20px #56371315;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.cabecalho p {
+    font-size: 14px;
+}
+
+/* SEÇÕES */
+
+.secao {
+    background: var(--branco);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border: 1px solid #eadfc9;
+    box-shadow: 0 5px 18px #5637130c;
+    scroll-margin-top: 20px;
+}
+
+.secao h2 {
+    color: var(--marrom);
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.secao h3 {
+    color: #966313;
+    margin: 15px 0 8px;
+}
+
+.secao p {
+    line-height: 1.7;
+}
+
+/* CARTÕES DO PAINEL */
+
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.cartao {
+    background: var(--creme);
+    border: 1px solid #eadfc9;
+    padding: 22px;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.cartao:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px #56371315;
+}
+
+.cartao h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+    color: var(--marrom);
+}
+
+.cartao p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #bd8219;
+    margin-bottom: 5px;
+}
+
+.cartao small {
+    color: var(--cinza);
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .cartoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .aplicativo {
+        display: block;
+    }
+
+    .menu {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .menu nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .creditos {
+        margin-top: 20px;
+    }
+
+    .conteudo {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .cabecalho {
+        padding: 22px;
+    }
+
+    .cabecalho h1 {
+        font-size: 22px;
+    }
+
+    .cartoes {
+        grid-template-columns: 1fr;
+    }
+
+    .secao {
+        padding: 18px;
+    }
+
+}
+
+/* ===== ACABAMENTO PROFISSIONAL ===== */
+
+:root {
+    --dourado: #d6a52a;
+    --dourado-claro: #f5df9b;
+    --marrom: #563719;
+    --marrom-escuro: #35220f;
+    --fundo: #fffaf0;
+    --branco: #ffffff;
+    --texto: #3d3428;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+}
+
+/* Títulos das seções */
+
+.secao h2 {
+    color: var(--marrom);
+    font-size: 25px;
+    margin-bottom: 10px;
+    border-bottom: 3px solid var(--dourado);
+    padding-bottom: 10px;
+}
+
+.secao p {
+    line-height: 1.6;
+}
+
+/* Cartões */
+
+.card {
+    background: var(--branco);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 5px solid var(--dourado);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: var(--marrom);
+    margin-bottom: 10px;
+}
+
+/* Botões */
+
+button {
+    background: var(--dourado);
+    color: var(--marrom-escuro);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--marrom);
+    color: white;
+}
+
+/* Campos de formulário */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #d8c59c;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--dourado);
+    border-color: var(--dourado);
+}
+
+/* Área de conteúdo */
+
+.secao {
+    padding: 25px;
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+    .secao {
+        padding: 15px;
+    }
+
+    .secao h2 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* PAINEL DE GRÁFICOS */
+
+.painel-graficos {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.painel-graficos h2 {
+    color: #563719;
+    margin-bottom: 8px;
+}
+
+.barra-grupo {
+    margin: 22px 0;
+}
+
+.barra-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #563719;
+}
+
+.barra-fundo {
+    width: 100%;
+    height: 16px;
+    background: #f0e7d4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-valor {
+    height: 100%;
+    background: linear-gradient(90deg, #d6a52a, #805515);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
