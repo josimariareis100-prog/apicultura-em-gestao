@@ -17,6 +17,7 @@ let dados = JSON.parse(
     financeiro: [],
     agenda: []
 };
+dados.apicultores = dados.apicultores || [];
 
 // SALVAR DADOS
 
@@ -66,7 +67,65 @@ function atualizarPainel() {
             currency: "BRL"
         });
 }
+// CADASTRAR APICULTOR
 
+function cadastrarApicultor() {
+    let nome = document.getElementById("nomeApicultor").value.trim();
+    let telefone = document.getElementById("telefoneApicultor").value.trim();
+    let endereco = document.getElementById("enderecoApicultor").value.trim();
+
+    if (!nome) {
+        alert("Informe o nome do apicultor!");
+        return;
+    }
+
+    dados.apicultores.push({
+        id: Date.now(),
+        nome: nome,
+        telefone: telefone,
+        endereco: endereco
+    });
+
+    salvarDados();
+
+    document.getElementById("nomeApicultor").value = "";
+    document.getElementById("telefoneApicultor").value = "";
+    document.getElementById("enderecoApicultor").value = "";
+
+    listarApicultores();
+
+    alert("Apicultor cadastrado com sucesso!");
+}
+// LISTAR APICULTORES
+
+function listarApicultores() {
+    const area = document.getElementById("areaApicultores");
+    if (!area) return;
+
+    const lista = document.getElementById("listaApicultores");
+
+    if (!lista) return;
+
+    lista.innerHTML = "";
+
+    if (dados.apicultores.length === 0) {
+        lista.textContent = "Nenhum apicultor cadastrado.";
+        return;
+    }
+
+    dados.apicultores.forEach(apicultor => {
+        const cartao = document.createElement("div");
+        cartao.className = "cartao";
+
+        cartao.innerHTML = `
+            <h3>🐝 ${escapar(apicultor.nome)}</h3>
+            <p>Telefone: ${escapar(apicultor.telefone)}</p>
+            <p>Endereço: ${escapar(apicultor.endereco)}</p>
+        `;
+
+        lista.appendChild(cartao);
+    });
+}
 // CADASTRAR APIÁRIO
 
 

@@ -26,6 +26,7 @@
             <nav>
                 <a href="#inicio">🏠 Início</a>
                 <a href="#apiarios">🌿 Apiários</a>
+                <a href="#apicultores">🐝 Apicultores</a>
                 <a href="#colmeias">🏡 Colmeias</a>
                 <a href="#inspecoes">🔎 Inspeções</a>
                 <a href="#producao">🍯 Produção de Mel</a>
@@ -102,6 +103,19 @@
                 <div id="areaApiarios"></div>
             </section>
 
+<section id="apicultores" class="secao">
+    <h2>Cadastro de Apicultores</h2>
+    <div class="formulario">
+    <input type="text" id="nomeApicultor" placeholder="Nome completo">
+    <input type="text" id="telefoneApicultor" placeholder="Telefone">
+    <input type="text" id="enderecoApicultor" placeholder="Endereço">
+    <button onclick="cadastrarApicultor()">Cadastrar Apicultor</button>
+</div>
+
+<div id="areaApicultores">
+    <div id="listaApicultores"></div>
+</div>
+</section>
             <section id="colmeias" class="secao">
                 <h2>Cadastro de Colmeias</h2>
                 <div id="areaColmeias"></div>
